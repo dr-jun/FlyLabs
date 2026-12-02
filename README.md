@@ -4,7 +4,7 @@
 
 공개 체험판: https://flylabs-research.vercel.app
 
-GitHub: https://github.com/AwesomeZun/FlyLabs
+GitHub: https://github.com/dr-jun/FlyLabs
 
 ![FlyLabs v5.2.0 연구 워크스페이스](docs/qa-demo-public-desktop.png)
 
@@ -140,7 +140,7 @@ K-BeautyGate: https://k-beauty-gate-zeta.vercel.app/bunny
 
 FlyBrain: https://flybrain.kr
 
-FDDD: https://github.com/AwesomeZun/FDDD
+FDDD: https://github.com/dr-jun/FDDD
 
 노강산 연구자 소개: https://researchers.mgh.harvard.edu/profile/17639612/Kangsan-Roh
 
