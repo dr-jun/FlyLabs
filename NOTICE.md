@@ -2,7 +2,7 @@
 
 Copyright (c) 2026 Seong-Jun Kang, Ph.D. All rights reserved.
 
-**FlyLabs (Labbing Open Core)** is licensed under the **GNU Affero General Public License v3.0 only (`AGPL-3.0-only`)** (see [`LICENSE`](./LICENSE)).
+**Labbing Open Core (formerly FlyLabs)** is licensed under the **GNU Affero General Public License v3.0 only (`AGPL-3.0-only`)** (see [`LICENSE`](./LICENSE)).
 Commercial licenses and hosted/on-premise proprietary AI extensions are available separately by contacting `sjkang89@gmail.com`.
 
 ## Design & Architecture References (No External Code Copied)

@@ -1,6 +1,6 @@
 <div align="center">
 
-# FlyLabs · Labbing Open Core
+# Labbing (구 FlyLabs) · Open Core
 
 **3D 가상 연구실 · 16개 도메인 바이오 지식 그래프 · 멀티월 프로젝트 일정·단계 관리 · 서버 측 7×16 RBAC · 결정론적 연구실 Bot · 격리형 재현 분석 게이트웨이**
 
@@ -13,15 +13,17 @@
 
 <br />
 
-<img src="docs/screenshots/desk-lab.png" alt="FlyLabs / Labbing 3D 가상 연구실" width="100%" />
+<img src="docs/screenshots/desk-lab.png" alt="Labbing 3D 가상 연구실" width="100%" />
 
 </div>
 
 ---
 
+> **프로젝트명 변경 안내 (`FlyLabs` -> `Labbing`):** `FlyLabs`는 **[Labbing](https://labbing.app)**의 과거 이름입니다. 공식 메인 저장소는 **[`dr-jun/labbing`](https://github.com/dr-jun/labbing)**이며, 기존 링크 호환을 위해 본 저장소도 최신 `Labbing Open Core v0.24.0` (`AGPL-3.0-only`) 코드와 동일하게 동기화해 두었습니다.
+
 ## 개요
 
-**FlyLabs (Labbing Open Core)**는 연구실의 **사람, 공간(방), 장비, 시약, 프로토콜, 실험 실행, 데이터셋, 원고, 승인 기록**을 하나의 구조화된 16개 도메인 지식 그래프로 통합하고, 인터랙티브 **3D/2D 가상 연구실**과 역할별·대상별 Bot으로 운영하는 오픈코어 연구실 운영 플랫폼입니다.
+**Labbing Open Core**(구 FlyLabs)는 연구실의 **사람, 공간(방), 장비, 시약, 프로토콜, 실험 실행, 데이터셋, 원고, 승인 기록**을 하나의 구조화된 16개 도메인 지식 그래프로 통합하고, 인터랙티브 **3D/2D 가상 연구실**과 역할별·대상별 Bot으로 운영하는 오픈코어 연구실 운영 플랫폼입니다.
 
 기본 실행 언어는 **영어(`en`)**이며, 화면 전환 또는 `?lang=ko` 파라미터로 즉시 한국어를 사용할 수 있습니다.
 
@@ -35,8 +37,8 @@
 ## 빠른 시작
 
 ```bash
-git clone https://github.com/dr-jun/FlyLabs.git
-cd FlyLabs
+git clone https://github.com/dr-jun/labbing.git
+cd labbing
 npm install
 cp .env.example .env
 npm run dev

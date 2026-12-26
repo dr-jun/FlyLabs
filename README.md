@@ -1,6 +1,6 @@
 <div align="center">
 
-# FlyLabs · Labbing Open Core
+# Labbing (formerly FlyLabs) · Open Core
 
 **Connected 3D Virtual Lab, 16-Domain Biomedical Knowledge Graph, Multi-Phase Experiment Timeline, Server-Side RBAC, Deterministic Lab Bots, and Isolated Reproducible Analysis Gateway.**
 
@@ -18,7 +18,7 @@
 
 <br />
 
-<img src="docs/screenshots/desk-lab.png" alt="FlyLabs / Labbing 3D Virtual Lab Workspace" width="100%" />
+<img src="docs/screenshots/desk-lab.png" alt="Labbing 3D Virtual Lab Workspace" width="100%" />
 
 </div>
 
@@ -46,6 +46,8 @@
 </table>
 
 ---
+
+> **Project Renamed -> Labbing:** `FlyLabs` is the former name of **[Labbing](https://labbing.app/en)**. The canonical repository is **[`dr-jun/labbing`](https://github.com/dr-jun/labbing)**; this legacy repository is kept synced to the latest `Labbing Open Core v0.24.0` (`AGPL-3.0-only`) release so existing links remain valid.
 
 ## 🌐 Try the Hosted Demo
 
@@ -117,7 +119,7 @@
 
 ## 🏗 Architecture & Open Core Scope
 
-FlyLabs publishes the complete **Labbing Open Core** platform under **GNU AGPL-3.0-only** so academic and biotech research groups can inspect, audit, self-host, and extend the core system freely, while proprietary hosted multi-agent orchestration and vision pipelines remain commercial extensions behind clean adapter interfaces.
+**Labbing Open Core** (formerly FlyLabs) publishes the complete core lab operating platform under **GNU AGPL-3.0-only** so academic and biotech research groups can inspect, audit, self-host, and extend the core system freely, while proprietary hosted multi-agent orchestration and vision pipelines remain commercial extensions behind clean adapter interfaces.
 
 | Layer | License / Scope | Included Modules |
 | --- | --- | --- |
@@ -149,8 +151,8 @@ FlyLabs publishes the complete **Labbing Open Core** platform under **GNU AGPL-3
 ### 1. Run Locally (Web UI + Node.js 22 Server)
 
 ```bash
-git clone https://github.com/dr-jun/FlyLabs.git
-cd FlyLabs
+git clone https://github.com/dr-jun/labbing.git
+cd labbing
 npm install
 cp .env.example .env
 npm run dev
@@ -176,8 +178,8 @@ python3 http_server.py
 ### 4. Run via Docker
 
 ```bash
-docker build -t flylabs-labbing .
-docker run -p 4310:4310 flylabs-labbing
+docker build -t labbing .
+docker run -p 4310:4310 labbing
 ```
 
 ---
@@ -186,7 +188,7 @@ docker run -p 4310:4310 flylabs-labbing
 
 - **Open-Source License**: This repository is licensed under the **GNU Affero General Public License v3.0 only (`AGPL-3.0-only`)**. See [`LICENSE`](./LICENSE) and [`NOTICE.md`](./NOTICE.md) for full legal terms and third-party attributions.
 - **Copyleft Network Protection**: Under `AGPL-3.0-only`, if you modify and deploy this software as a hosted or network service (including SaaS or internal cloud portals accessed by users), you must release the complete corresponding source code of your modified version under `AGPL-3.0-only`.
-- **Commercial / Enterprise Licensing**: Organizations wishing to integrate FlyLabs / Labbing into closed-source products, deploy without AGPL-3.0 source-disclosure obligations, or license hosted proprietary AI extensions may contact **Seong-Jun Kang, Ph.D.** (`sjkang89@gmail.com`) for a commercial license.
+- **Commercial / Enterprise Licensing**: Organizations wishing to integrate Labbing into closed-source products, deploy without AGPL-3.0 source-disclosure obligations, or license hosted proprietary AI extensions may contact **Seong-Jun Kang, Ph.D.** (`sjkang89@gmail.com`) for a commercial license.
 
 ---
 
