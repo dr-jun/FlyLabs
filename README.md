@@ -169,8 +169,8 @@ npm run build     # Type-checks with tsc --noEmit and builds production assets
 
 ```bash
 cd tools/analysis-gateway
-python3 -m unittest discover -s tests
-python3 server.py
+python3 -m unittest test_gateway.py
+python3 http_server.py
 ```
 
 ### 4. Run via Docker

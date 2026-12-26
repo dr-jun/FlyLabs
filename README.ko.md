@@ -44,7 +44,7 @@ npm run dev
 
 - 자동 테스트 실행: `npm test`
 - 타입 체크 및 프로덕션 빌드: `npm run build`
-- 격리형 Python 분석 게이트웨이: `cd tools/analysis-gateway && python3 server.py`
+- 격리형 Python 분석 게이트웨이: `cd tools/analysis-gateway && python3 http_server.py`
 
 ## 라이선스 및 상용 권리 안내
 
