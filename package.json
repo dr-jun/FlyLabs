@@ -1,6 +1,6 @@
 {
-  "name": "flylabs",
-  "version": "5.2.0",
+  "name": "flylabs-labbing",
+  "version": "0.24.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -10,14 +10,10 @@
     "dev": "node scripts/dev.mjs",
     "build": "tsc --noEmit && vite build",
     "start": "node --env-file-if-exists=.env server/index.mjs",
-    "test": "node --test tests/*.test.mjs",
-    "qa": "node scripts/qa.mjs",
-    "backup": "node --env-file-if-exists=.env scripts/backup.mjs backup",
-    "build:demo": "tsc --noEmit && vite build --mode demo",
-    "qa:demo": "node scripts/qa-demo.mjs"
+    "test": "node --test tests/*.test.mjs"
   },
   "dependencies": {
-    "@noble/hashes": "^2.4.0",
+    "pdfjs-dist": "6.5.438",
     "pretendard": "^1.3.9",
     "react": "19.3.0",
     "react-dom": "19.3.0"
@@ -30,5 +26,12 @@
     "@vitejs/plugin-react": "6.1.2",
     "typescript": "5.9.3",
     "vite": "8.3.3"
+  },
+  "description": "FlyLabs (Labbing Open Core) - Connected 3D virtual lab, 16-domain biomedical knowledge graph, multi-phase experiment schedule, server-side RBAC, deterministic lab Bots, and isolated reproducible analysis gateway (AGPL-3.0-only).",
+  "license": "AGPL-3.0-only",
+  "homepage": "https://labbing.app/en",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/dr-jun/FlyLabs.git"
   }
 }

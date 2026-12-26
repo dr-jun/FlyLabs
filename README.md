@@ -1,153 +1,195 @@
-# FlyLabs v5.2.0
+<div align="center">
 
-**흩어진 연구 자료를 비교하고, 근거가 연결된 준비표와 연구노트로 이어가는 연구 워크스페이스.**
+# FlyLabs · Labbing Open Core
 
-공개 체험판: https://flylabs-research.vercel.app
+**Connected 3D Virtual Lab, 16-Domain Biomedical Knowledge Graph, Multi-Phase Experiment Timeline, Server-Side RBAC, Deterministic Lab Bots, and Isolated Reproducible Analysis Gateway.**
 
-GitHub: https://github.com/dr-jun/FlyLabs
+[![Website](https://img.shields.io/badge/Website-labbing.app%2Fen-2563eb?style=for-the-badge)](https://labbing.app/en)
+[![Live Demo](https://img.shields.io/badge/Hosted_Demo-demo.labbing.app%2Fen-10b981?style=for-the-badge)](https://demo.labbing.app/en)
+[![Version](https://img.shields.io/badge/Release-v0.24.0_Open_Core-0f172a?style=for-the-badge)](#-whats-new-in-v0240)
+[![Stack](https://img.shields.io/badge/Node_22_%C2%B7_React_19_%C2%B7_Python_3.11-6366f1?style=for-the-badge)](#-architecture--open-core-scope)
+[![License: AGPL-3.0-only](https://img.shields.io/badge/License-AGPL--3.0--only-dc2626?style=for-the-badge)](./LICENSE)
 
-![FlyLabs v5.2.0 연구 워크스페이스](docs/qa-demo-public-desktop.png)
+<br />
 
-## 해결하려는 문제
+**English** · [한국어](README.ko.md)
 
-연구자는 논문, 실험 기록, 데이터 파일과 회의 메모를 오가며 다음 연구를 준비합니다. 자료마다 조건과 표현이 달라 무엇을 같은 기준으로 비교할 수 있는지 확인해야 하고, 빠진 정보를 찾은 뒤 준비 과정과 실제 수행 결과를 다시 기록해야 합니다. 전담 개발자나 분석 인력이 없는 팀에는 AI 도구를 선택하고 연결하는 과정도 부담입니다.
+[Live Demo](#-try-the-hosted-demo) · [Screenshots](#-interface-showcase) · [Architecture](#-architecture--open-core-scope) · [Safety & Governance](#-safety--governance-guarantees) · [Quick Start](#-quick-start) · [License & Commercial Rights](#-license--commercial-rights)
 
-FlyLabs는 익숙한 자료와 연구 질문으로 시작해 **자료 등록 → 조건 비교 → 원문 확인 → 준비표 → 연구노트**를 하나의 흐름으로 연결합니다. 생명과학 실험뿐 아니라 계산·데이터 분석, 정량 연구, 인터뷰·관찰, 문헌·이론 연구와 직접 정의한 비교 항목을 지원합니다. 모든 연구의 과학적 판단을 자동화한다는 의미는 아닙니다.
+<br />
 
-최신 AI를 활용하면서 미공개 연구데이터를 어디까지 제공할지 통제하는 것도 핵심 개발 방향입니다. 아래 표에서 현재 구현한 기능과 앞으로 개발할 기능을 구분합니다.
+<img src="docs/screenshots/desk-lab.png" alt="FlyLabs / Labbing 3D Virtual Lab Workspace" width="100%" />
 
-## 현재 제공하는 두 실행 방식
+</div>
 
-| 항목 | 공개 브라우저 체험판 | 연구실 서버용 시제품 |
-|---|---|---|
-| 저장 | 현재 브라우저의 IndexedDB | 연구실 서버의 SQLite와 첨부 파일 |
-| 자료·조건 비교 | 명시된 항목과 단위의 로컬 규칙 비교 | 동일한 비교 + 설정 시 AI 판단·추출 |
-| 준비표·노트 | 원문 스냅샷, 수정 이력, 계획·관찰·해석 분리 | 동일한 기록 기능 |
-| 첨부 | 브라우저에 원본 저장·다운로드 | 서버에 원본 저장·다운로드 |
-| 계정·협업 | 없음, 개인 체험용 | 로그인, 초대, 관리자·편집·열람 권한 |
-| 외부 AI | 연결하지 않음 | Jev 판단, Gemini 초안·조건 추출 |
-| 기록 잠금 | 인증 없는 확인 기록과 편집 잠금 | 계정에 연결된 서명과 편집 잠금 |
-| OpenShell 샌드박스 | 미구현 | 개발 계획 |
+---
 
-### v5.2.0 화면 구성
+<table>
+  <tr>
+    <td width="25%" valign="top">
+      <strong>🧬 16-Domain Lab Ontology</strong><br/><br/>
+      Unifies people, rooms, instruments, reagents, protocols, runs, datasets, cohorts, approvals, and manuscripts into one typed, auditable lab knowledge graph rendered in an interactive <strong>3D/2D Virtual Lab</strong>.
+    </td>
+    <td width="25%" valign="top">
+      <strong>🗓 Multi-Phase Timelines</strong><br/><br/>
+      Track multi-month project phases, owners, and deadline check-ins (<code>shared/phases.mjs</code>, <code>server/phases.mjs</code>) with deterministic status updates, schedule views, and reversible audit history.
+    </td>
+    <td width="25%" valign="top">
+      <strong>🛡 Server-Side 7×16 RBAC</strong><br/><br/>
+      Visibility is enforced on the server before data reaches any browser or external AI adapter, paired with <strong>6-category PII redaction</strong>, explicit action gates, human approval cards, and one-click undo.
+    </td>
+    <td width="25%" valign="top">
+      <strong>🔬 Isolated Python Gateway</strong><br/><br/>
+      Raw research CSVs stay inside a network-isolated <strong>Python 3.11</strong> analysis sandbox (<code>tools/analysis-gateway</code>); only vetted aggregates and <strong>SHA-256</strong> reproducibility hashes return to the app.
+    </td>
+  </tr>
+</table>
 
-토스가 공개한 제품 원칙(한 화면 한 목적, 1초 안에 이해)에서 영감을 받은 자체 설계입니다. 첫 화면은 가장 중요한 발견 하나만 크게 보여 줍니다.
+---
 
-```
-실험 기록 2개를 비교했어요          ← 맥락 한 줄
-처리 시간이 달라요                  ← 발견
-[ 24 h ]  [ 48 h ]                ← 두 기록의 값 (누르면 원문이 열림)
-처리 시간이 다르면 두 결과를 그대로 비교하기 어려워요.
-[ 두 기록 나란히 보기 ]
-```
+## 🌐 Try the Hosted Demo
 
-글자 위계는 맥락·제목·값·설명 네 단계로 고정했습니다. 나머지 확인할 점과 같은 조건 수는 버튼 아래 한 줄 링크로 둡니다. 상단의 ‘시연 모드’를 누르면 여섯 화면을 한 문장씩 안내합니다.
+- **Product Overview & Architecture**: [https://labbing.app/en](https://labbing.app/en)
+- **Interactive Hosted Demo (no signup required)**: [https://demo.labbing.app/en](https://demo.labbing.app/en)
+- **User & Operations Guide**: [https://labbing.app/en/guide/](https://labbing.app/en/guide/)
 
-### 공개 체험판에서 해보기
+> **Synthetic Example Data Notice:** All labs, people, reagents, instruments, experimental records, and numbers in the built-in example workspace are **100% synthetic examples** created for research data security.
 
-1. ‘자료 프로젝트’에서 생명과학·문서 분류·인터뷰·문헌 연구 예시를 선택합니다. 기본 자료는 모두 합성 예시입니다.
-2. 자료를 선택하고 ‘조건 비교’에서 차이와 누락을 확인합니다. 값을 누르면 해당 원문 줄을 볼 수 있습니다.
-3. ‘연구 준비표’에서 기준 자료와 확인할 조건을 정하고 ‘저장 후 랩노트 시작’을 누릅니다.
-4. 계획, 실제 수행, 관찰 결과, 해석을 나누어 기록합니다. 원문·수정 이력과 첨부 파일을 함께 보관합니다.
-5. 노트는 Markdown, 전체 기록과 첨부 원본은 설정 화면에서 JSON으로 내보냅니다.
+---
 
-브라우저 데이터를 삭제하면 체험판 기록도 지워집니다. 다른 기기와 동기화되지 않으며 계정 인증도 없습니다. 전체 JSON 백업의 일괄 복원 화면은 아직 제공하지 않습니다. ‘기존 JSON 가져오기’는 원래 v1.1.0 자료 백업 형식을 지원합니다.
+## ✨ What's New in `v0.24.0`
 
-## AI와 연결 지도 활용
+- **English Default Experience**: Boots in English by default across browser and server paths, with seamless instant switching to Korean (`?lang=en` / `?lang=ko`).
+- **Multi-Month Project Phases & Check-Ins (`shared/phases.mjs`, `server/phases.mjs`, `src/Schedule.tsx`)**: Define project milestones, assign owners, review approaching or overdue deadlines, extend timelines, and mark phases complete through both the schedule view and deterministic Bot commands.
+- **Improved Onboarding, Access & Usability Workflows**: Streamlined workspace setup (`Setup.tsx`), role picker (`Choose.tsx`), 7×16 access matrix (`Access.tsx`), and anonymous usability/UMUX-Lite feedback instrumentation (`Usability.tsx`).
+- **Protected Open Core Boundary under `AGPL-3.0-only`**: Clean pluggable adapter hooks for self-hosted/local LLMs while keeping commercial hosted AI orchestration prompts separate.
 
-- **Jev 판단:** 서버용 시제품에서 선택한 자료의 연구 목적 관련성·맥락과 진행 메모를 판단합니다. 상태 변경은 제안으로 보관하며 연구자가 검토해 반영합니다.
-- **Gemini 초안:** 선택한 원문·노트·텍스트 파일로 검토 가능한 초안을 만듭니다. 조건 추출은 값·인용문·원문 줄을 확인하고, 사용자가 선택한 항목을 반영합니다.
-- **초파리 연결 지도(connectome):** 공개 MaleCNS 데이터의 32개 뉴런·69개 연결을 처리 순서 실험에 활용합니다. 필수 작업의 선후관계를 유지하며 일반 순서와 비교할 수 있습니다. 연구 정확도나 성공률이 높아졌다는 성능 증거는 아직 없습니다.
+---
 
-공개 체험판은 외부 AI 없이 규칙으로 작동합니다. 서술형 문장의 의미 전체를 이해하거나 실험 조건의 과학적 타당성을 검증하지 않습니다.
+## 🖥 Interface Showcase
 
-## 연구데이터 보호와 개발 계획
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="docs/screenshots/desk-chat.png"><img src="docs/screenshots/desk-chat.png" alt="Natural-Language Check and Virtual Lab Map" width="100%" /></a>
+      <br/>
+      <strong>Deterministic Lab Bots &amp; Grounded Citations</strong><br/>
+      Ask about reagent expiry, instrument calibration, figure provenance, or project phases and trace every figure directly back to source records.
+    </td>
+    <td width="50%" valign="top">
+      <a href="docs/screenshots/desk-notebook.png"><img src="docs/screenshots/desk-notebook.png" alt="Lab Notebooks with Completeness Review" width="100%" /></a>
+      <br/>
+      <strong>Structured Lab Notebooks &amp; Review Lock</strong><br/>
+      Draft, submit, and lock experimental notebooks with reviewer sign-off and automatic figure/protocol linking.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="docs/screenshots/desk-approvals.png"><img src="docs/screenshots/desk-approvals.png" alt="Human Approval Queue" width="100%" /></a>
+      <br/>
+      <strong>Human-in-the-Loop Approval Cards &amp; Undo</strong><br/>
+      Every inventory mutation, reorder request, animal order, or calibration flag passes through explicit human confirmation and reversible audit history.
+    </td>
+    <td width="50%" valign="top">
+      <a href="docs/screenshots/who-lead.png"><img src="docs/screenshots/who-lead.png" alt="16-Domain Biomedical Lab Knowledge Graph" width="100%" /></a>
+      <br/>
+      <strong>16-Domain Biomedical Knowledge Graph</strong><br/>
+      Inspect typed links across personnel, rooms, biosafety training, instruments, reagents, protocols, datasets, and manuscripts.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="docs/screenshots/desk-access.png"><img src="docs/screenshots/desk-access.png" alt="Role-Based Permissions Matrix 7 by 16" width="100%" /></a>
+      <br/>
+      <strong>Server-Side Role Matrix (7 Roles × 16 Domains)</strong><br/>
+      Fine-grained read/write visibility per role with per-member overrides enforced server-side before serialization.
+    </td>
+    <td width="50%" valign="top">
+      <a href="docs/screenshots/desk-bots.png"><img src="docs/screenshots/desk-bots.png" alt="Bot Team and Messenger" width="100%" /></a>
+      <br/>
+      <strong>Role &amp; Entity Bot Fleet</strong><br/>
+      Dedicated role Bots, per-equipment/reagent Bots, and personal aide Bots for relay tasks and read-only guardrails.
+    </td>
+  </tr>
+</table>
 
-공개 체험판은 등록한 자료를 서버나 외부 모델에 보내지 않습니다. 배포 설정의 Content Security Policy는 `connect-src 'none'`으로 네트워크 연결을 차단합니다. 브라우저 저장 자체가 암호화, 계정별 보호 또는 보안 인증을 의미하지는 않습니다.
+---
 
-서버용 AI 기능은 **사용자가 선택한 내용**을 외부 제공자에게 전송합니다. 기관의 데이터 이용 기준에 맞는 자료로 사용해야 합니다.
+## 🏗 Architecture & Open Core Scope
 
-향후에는 원자료를 연구실 내부에 보관하고, 승인한 최소 정보만 외부 모델에 제공하며, 분석 코드를 파일·네트워크 권한이 제한된 환경에서 실행하는 구조를 개발합니다. 출력·오류 메시지·로그의 외부 전송 검토도 포함합니다. OpenShell 기반 실행 격리와 GPT·Claude 연동은 이 릴리스의 완성된 기능이 아닙니다.
+FlyLabs publishes the complete **Labbing Open Core** platform under **GNU AGPL-3.0-only** so academic and biotech research groups can inspect, audit, self-host, and extend the core system freely, while proprietary hosted multi-agent orchestration and vision pipelines remain commercial extensions behind clean adapter interfaces.
 
-## 로컬 실행
+| Layer | License / Scope | Included Modules |
+| --- | --- | --- |
+| **Web App & 3D Virtual Lab** (`src/`, `intro/`, `public/`) | **Open Core (`AGPL-3.0-only`)** | React 19 + TypeScript + Vite 8 UI, 3D/2D virtual lab map, room & equipment layout editor, multi-phase schedule (`Schedule.tsx`), 16-domain graph explorer, notebooks, approval queue, 7×16 RBAC matrix, Bot messenger, English default + Korean toggle |
+| **Ontology & Phase Core** (`shared/`) | **Open Core (`AGPL-3.0-only`)** | 16-domain biomedical schema (`schema.mjs`), typed graph engine (`graph.mjs`), multi-phase timeline engine (`phases.mjs`), deterministic floorplan layout solver, 10-step onboarding state |
+| **Governance & Deterministic Server** (`server/`) | **Open Core (`AGPL-3.0-only`)** | Zero-dependency Node.js 22 HTTP server, compressed SQLite store (`store.mjs`), 7×16 RBAC filter (`scope.mjs`), explicit action policy gate (`policy.mjs`), 6-category PII masker (`privacy.mjs`), deterministic lineage/impact/stock/booking/phase engine (`phases.mjs`), audit trail & one-click undo |
+| **Isolated Analysis Gateway** (`tools/analysis-gateway/`) | **Open Core (`AGPL-3.0-only`)** | Network-isolated Python 3.11 analysis server, egress filter, SHA-256 verification hashes, unit test suite |
+| **Pluggable AI Adapter Hooks** (`server/models.mjs`, `talk.mjs`, `extract.mjs`, `compare.mjs`, `ocr.mjs`, `floorplan.mjs`) | **Open Core Interfaces** | Clean adapter seams (`talkAdapter`, `extractAdapter`, `compareAdapter`, `ocrAdapter`, `floorplanAdapter`) for plugging in local Ollama, vLLM, or custom API models |
+| **Hosted Commercial Extensions** | **Proprietary (`demo.labbing.app/en`)** | Hosted multi-turn Bot prompt orchestration, LLM grounding scorer, automated Europe PMC protocol-vs-paper diffing, vision notebook OCR, and vision floorplan parsing |
 
-Node.js 22.16 이상이 필요합니다. API 키 없이도 규칙 비교와 직접 기록 기능을 사용할 수 있습니다.
+---
 
-```sh
-npm ci
+## 🛡 Safety & Governance Guarantees
+
+1. **Deterministic Calculations**: Inventory counts, expiry alerts, biosafety training checks, calibration windows, phase deadlines, and lineage traversals execute deterministically on the server from cited records.
+2. **Fail-Closed Action Policy (`server/policy.mjs`)**: All state-mutating operations are explicitly enumerated; unclassified actions are rejected by default.
+3. **Server-Side 7×16 RBAC (`server/scope.mjs`)**: Restricted domains (grants, purchasing, IP, or clinical datasets) are stripped on the server prior to UI rendering or adapter calls.
+4. **Adapter-Boundary PII Redaction (`server/privacy.mjs`)**: Six personal-identifier categories are masked before any external model invocation and restored locally on return.
+5. **Reproducible Sandboxed Analytics (`tools/analysis-gateway`)**: Raw CSV tables never leave the sandboxed Python 3.11 gateway; results return with deterministic SHA-256 hashes.
+
+---
+
+## 🚀 Quick Start
+
+### Prerequisites
+- **Node.js `>= 22.16.0`** (uses built-in `node:sqlite` and `node:test`)
+- **Python `>= 3.11`** *(optional, for the isolated reproducible analysis gateway)*
+
+### 1. Run Locally (Web UI + Node.js 22 Server)
+
+```bash
+git clone https://github.com/dr-jun/FlyLabs.git
+cd FlyLabs
+npm install
+cp .env.example .env
 npm run dev
 ```
 
-웹 화면은 http://127.0.0.1:4210, API는 http://127.0.0.1:4211입니다. 기본 바인딩은 로컬 컴퓨터입니다. 서버용 시제품은 회원가입 화면에서 계정을 생성합니다. 기본 비밀번호는 제공하지 않습니다.
+Open `http://localhost:5173` (defaults to English; add `?lang=ko` for Korean).
 
-서버용 빌드:
+### 2. Run Automated Tests & Production Build
 
-```sh
-cp .env.example .env
-# 필요한 경우 .env에 제공자 키를 직접 설정합니다.
-npm run build
-npm start
+```bash
+npm test          # Runs the full Node.js test suite (tests/*.test.mjs)
+npm run build     # Type-checks with tsc --noEmit and builds production assets
 ```
 
-http://127.0.0.1:4211 에서 사용합니다. `.env`, `.data`, 백업과 실제 연구자료는 Git에 포함하지 않습니다. 데이터 디렉터리마다 서버 프로세스 하나를 사용합니다. 외부 서버 운영 시 HTTPS 프록시와 `PUBLIC_ORIGIN`을 함께 설정합니다.
+### 3. Run the Optional Python Analysis Gateway
 
-공개 체험판과 같은 브라우저용 빌드:
-
-```sh
-npm run build:demo
-python3 -m http.server 4220 --bind 127.0.0.1 --directory dist
+```bash
+cd tools/analysis-gateway
+python3 -m unittest discover -s tests
+python3 server.py
 ```
 
-http://127.0.0.1:4220 에서 사용합니다. `build`와 `build:demo`는 모두 `dist`를 생성하므로 원하는 방식을 선택해 다시 빌드합니다. 루트 `vercel.json`은 브라우저 체험판을 빌드하도록 설정되어 있습니다. SQLite 서버용 앱을 정적 배포만으로 운영할 수는 없습니다.
+### 4. Run via Docker
 
-## 검증
-
-v5.2.0에서 확인한 결과:
-
-| 검사 | 결과 |
-|---|---|
-| 도메인·서버 자동 테스트 | 27개 통과 |
-| 서버 브라우저 시나리오 | 17개 통과, AI 응답은 시뮬레이션 |
-| 로컬 공개 체험판 시나리오 | 11개 통과 (대시보드·시연 모드 시나리오 포함) |
-| 실제 공개 주소 시나리오 | 11개 통과 |
-
-공개 주소 검증은 자료 비교, 다른 연구 유형, 준비표→노트, 새로고침 후 저장 유지, 첨부 바이트 보존, 백업, 수정 이력, 모바일 화면과 검사한 흐름에서 외부 요청·데이터 POST가 없음을 확인합니다. 제공자 모델의 과학적 정확도나 보안 인증을 입증하는 검사는 아닙니다.
-
-```sh
-npm test
-npm run build
-npx playwright install chromium
-npm run qa
-# 체험판 빌드와 4220 서버 실행 후:
-npm run qa:demo
+```bash
+docker build -t flylabs-labbing .
+docker run -p 4310:4310 flylabs-labbing
 ```
 
-검증 기록: `docs/qa-report.json`, `docs/qa-demo-local.json`, `docs/qa-demo-public.json`, `docs/deployment-v5.2.0.json`. 이전 배포 기록은 `docs/deployment-v5.1.0.json`, `docs/deployment-v5.0.0.json`, `docs/deployment-v4.1.0.json`, `docs/deployment-v4.0.0.json`, `docs/deployment-v3.1.0.json`에 보존했습니다.
+---
 
-## 개발 경험과 실증 계획
+## ⚖️ License & Commercial Rights
 
-강성준은 의과학 연구, 항체 신약개발, 단일세포·공간 데이터 분석, AI 활용 교육과 웹 서비스 개발 경험을 바탕으로 FlyLabs를 개발합니다. OpenShell 기반 보안 AI 에이전트와 신약개발·약물감시 CLI 설계 경험을 보안·분석 흐름에 적용할 계획입니다.
+- **Open-Source License**: This repository is licensed under the **GNU Affero General Public License v3.0 only (`AGPL-3.0-only`)**. See [`LICENSE`](./LICENSE) and [`NOTICE.md`](./NOTICE.md) for full legal terms and third-party attributions.
+- **Copyleft Network Protection**: Under `AGPL-3.0-only`, if you modify and deploy this software as a hosted or network service (including SaaS or internal cloud portals accessed by users), you must release the complete corresponding source code of your modified version under `AGPL-3.0-only`.
+- **Commercial / Enterprise Licensing**: Organizations wishing to integrate FlyLabs / Labbing into closed-source products, deploy without AGPL-3.0 source-disclosure obligations, or license hosted proprietary AI extensions may contact **Seong-Jun Kang, Ph.D.** (`sjkang89@gmail.com`) for a commercial license.
 
-FlyGate와 K-BeautyGate로 NVIDIA 해커톤 Top 5 결승에 진출했으며, 결승전은 11월 NVIDIA 공식 행사에서 개최될 예정입니다. 이는 FlyLabs 자체의 수상 실적이 아닙니다.
+---
 
-하버드 의과대학·MGH의 노강산 박사와 Demehri 연구실의 임성하 박사후연구원과 협력하여 현장 요구사항을 확인하고 실증 테스트를 추진할 계획입니다. 현재 실증 완료나 기관 차원의 도입을 뜻하지 않습니다.
-
-경력·저서: https://kangseongjun.com
-
-FlyGate: https://flygate.kr
-
-K-BeautyGate: https://k-beauty-gate-zeta.vercel.app/bunny
-
-FlyBrain: https://flybrain.kr
-
-FDDD: https://github.com/dr-jun/FDDD
-
-노강산 연구자 소개: https://researchers.mgh.harvard.edu/profile/17639612/Kangsan-Roh
-
-## 데이터 출처와 릴리스
-
-MaleCNS v1.0 연결 데이터: FlyEM/HHMI Janelia, University of Cambridge, MRC LMB, Google Research. CC BY 4.0. 원본 주소·선택 방법·해시는 `data/connectome.json`에 보존되어 있습니다.
-
-https://male-cns.janelia.org/download/
-
-v4.0.0~v5.2.0은 v3.1.0의 기능을 그대로 유지하면서 화면을 다시 설계한 버전입니다. v5.2.0은 첫 화면을 발견 하나와 네 단계 글자 위계로 정리했습니다. v3.1.0은 독립적으로 개발된 v1.1.0의 자료 비교·준비 흐름과 v2.0.0의 연구실 기록·협업 기능을 통합한 v3.0.0을 바탕으로 공개 체험판을 추가한 버전입니다. 버전 이름만으로 기존 두 제품이 같은 계보였다는 뜻은 아닙니다. 이전 README는 `docs/readme-history`에 보존했습니다.
+<div align="center">
+  <sub>Built by <a href="https://kangseongjun.com/">Seong-Jun Kang, Ph.D.</a> · <a href="https://labbing.app/en">labbing.app</a> · Licensed under <code>AGPL-3.0-only</code></sub>
+</div>

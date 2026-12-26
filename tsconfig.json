@@ -22,6 +22,7 @@
     "checkJs": false
   },
   "include": [
+    "shared",
     "src",
     "vite.config.ts"
   ]

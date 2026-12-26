@@ -1,9 +1,6 @@
+// 개발용: API 서버(4311)와 화면 서버(4310)를 함께 띄웁니다.
 import { spawn } from 'node:child_process';
-const children = [
-  spawn(process.execPath, ['--env-file-if-exists=.env', '--watch', 'server/index.mjs'], { stdio: 'inherit' }),
-  spawn(process.execPath, ['node_modules/vite/bin/vite.js'], { stdio: 'inherit' }),
-];
-let stopping = false;
-const stop = (code = 0) => { if (stopping) return; stopping = true; children.forEach(c => c.kill('SIGTERM')); process.exitCode = code; };
-children.forEach(c => { c.on('error', () => stop(1)); c.on('exit', code => stop(code || 0)); });
-process.on('SIGINT', () => stop()); process.on('SIGTERM', () => stop());
+const run = (cmd, args) => spawn(cmd, args, { stdio: 'inherit', env: process.env });
+const api = run('node', ['--env-file-if-exists=.env', 'server/index.mjs']), web = run('npx', ['vite']);
+const stop = () => { api.kill(); web.kill(); process.exit(0); };
+process.on('SIGINT', stop); process.on('SIGTERM', stop);
